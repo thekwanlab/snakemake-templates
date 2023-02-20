@@ -1,0 +1,29 @@
+"""
+Analyzing ERCC spike-in paired-end
+"""
+import os
+
+configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/pathways/paired_ends_config.yaml"
+
+FASTQC_DIR = config['directories']['FASTQC_DIR']
+TRIM_FASTQC_DIR = config['directories']['TRIM_FASTQC_DIR']
+COUNTS_GENOME_DIR = config['directories']['COUNTS_GENOME_DIR']
+SAMPLES, = glob_wildcards("raw_data/{sample}_R1_001.fastq.gz")
+
+def out(*dirs):
+    return expand(os.path.join(*dirs), sample=SAMPLES)
+
+rule all:
+    input:
+        out(FASTQC_DIR, "{sample}_R2_001_fastqc.html"),
+        out(TRIM_FASTQC_DIR, "{sample}_R2_001_fastqc.html"),
+        out(COUNTS_GENOME_DIR, "{sample}.tsv")
+
+module mod_paired_ends:
+    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/pathways/paired_ends.snk"
+    config: config
+
+# To overwrite existing rules, add an `exclude` clause,
+# then rewrite the new rule at the bottom of this file
+# ie. use rule * from mod_paired_ends exlcude cutadapt
+use rule * from mod_paired_ends

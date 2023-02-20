@@ -1,0 +1,18 @@
+COUNTS_GENOME_DIR = config['directories']['COUNTS_GENOME_DIR']
+ERCC_DEDUP_DIR = config['directories']['ERCC_DEDUP_DIR']
+GTF = config['reference']['GTF']
+
+rule htseq_count_ercc:
+    input: os.path.join(ERCC_DEDUP_DIR, "{sample}Genome.dedup.bam")
+    output: os.path.join(COUNTS_GENOME_DIR, "{sample}.tsv")
+    params:
+        gtf=GTF
+    shell:
+        """
+        ml python3.9-anaconda
+        htseq-count \
+            --format bam \
+            --mode intersection-nonempty \
+            --type gene \
+            {input} {params.gtf} > {output}
+        """

@@ -1,0 +1,44 @@
+"""
+Analyzing ERCC spike-in paired-end
+"""
+
+import os.path
+from snakemake.utils import min_version
+
+min_version("6.0")
+SNAKEMAKE_RULES_DIR = "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/rules"
+
+module mod_fastqc:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fastqc.snk")
+    config: config
+use rule fastqc from mod_fastqc
+
+module mod_umi_extract:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "umi_extract.snk")
+    config: config
+use rule umi_extract from mod_umi_extract
+
+module mod_cutadapt:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "cutadapt.snk")
+    config: config
+use rule cutadapt from mod_cutadapt
+
+module mod_star_ercc:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "star_ercc.snk")
+    config: config
+use rule star_ercc from mod_star_ercc
+
+module mod_index_bam_ercc:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "index_bam_ercc.snk")
+    config: config
+use rule index_bam_ercc from mod_index_bam_ercc
+
+module mod_umi_dedup_ercc:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "umi_dedup_ercc.snk")
+    config: config
+use rule umi_dedup_ercc from mod_umi_dedup_ercc
+
+module mod_htseq_count_ercc:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "htseq_count_ercc.snk")
+    config: config
+use rule htseq_count_ercc from mod_htseq_count_ercc

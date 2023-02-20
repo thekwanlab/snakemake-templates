@@ -1,0 +1,20 @@
+---
+directories:
+  FASTQ_DIR: raw_data
+  FASTQC_DIR: fastqc
+  TRIM_FASTQC_DIR: trim_fastqc
+  TRIM_DIR: trim
+  UMI_EX_DIR: umi_names
+  MAP_DIR: star
+  COUNTS_GENOME_DIR: ercc_counts
+  ERCC_MAP_DIR: ercc_star
+  ERCC_DEDUP_DIR: ercc_dedup
+reference:
+  ERCC_STAR_INDEX: "/nfs/turbo/umms-kykwan/projects/reference/dna/star_ercc_index/"
+  GTF: "/nfs/turbo/umms-kykwan/projects/reference/gtf/gencode.vM14.primary_assembly.ERCC.annotation.gtf"
+read_patterns:
+  READ_PATTERN_PROT: "{{sample}}_R{read}_001.fastq.gz"
+sequence_params:
+  UMI_LEN: 8
+  READ_1_PRIMER: NNNNNNNNAGATCGGAAGAGC
+  READ_2_PRIMER: AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC

@@ -1,0 +1,20 @@
+FASTQ_DIR = config['directories']['FASTQ_DIR']
+READ_PATTERN_PROT = config['read_patterns']['READ_PATTERN_PROT']
+UMI_EX_DIR = config['directories']['UMI_EX_DIR']
+UMI_LEN = config['sequence_params']['UMI_LEN']
+
+rule umi_extract:
+    input: expand(os.path.join(FASTQ_DIR, READ_PATTERN_PROT), read=["1", "2"])
+    output: temp(expand(os.path.join(UMI_EX_DIR, READ_PATTERN_PROT), read=["1", "2"]))
+    params: 
+        pattern = "N" * UMI_LEN
+    log: "logs/{sample}_umi_extract.log"
+    shell:
+        """
+        umi_tools extract \
+            --stdin {input[0]} --stdout {output[0]} \
+            --read2-in {input[1]} --read2-out {output[1]} \
+            --extract-method=string \
+            --bc-pattern={params.pattern} \
+            --log {log}
+        """

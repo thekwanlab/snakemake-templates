@@ -1,0 +1,17 @@
+ERCC_MAP_DIR = config['directories']['ERCC_MAP_DIR']
+ERCC_DEDUP_DIR = config['directories']['ERCC_DEDUP_DIR']
+
+rule umi_dedup_ercc:
+    input:
+        bam = os.path.join(ERCC_MAP_DIR, "{sample}Aligned.sortedByCoord.out.bam"),
+        idx = os.path.join(ERCC_MAP_DIR, "{sample}Aligned.sortedByCoord.out.bam.bai")
+    output:
+        dedup_bam = os.path.join(ERCC_DEDUP_DIR, "{sample}Genome.dedup.bam")
+    log: "logs/{sample}_genome_dedup.log"
+    shell:
+        """
+        umi_tools dedup \
+            -I {input.bam} \
+            -S {output.dedup_bam} \
+            --log {log}
+        """

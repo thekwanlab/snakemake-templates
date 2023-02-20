@@ -1,0 +1,10 @@
+ERCC_MAP_DIR = config['directories']['ERCC_MAP_DIR']
+
+rule index_bam_ercc:
+    input:  os.path.join(ERCC_MAP_DIR, "{sample}Aligned.sortedByCoord.out.bam")
+    output: temp(os.path.join(ERCC_MAP_DIR, "{sample}Aligned.sortedByCoord.out.bam.bai"))
+    shell:
+        """
+        ml Bioinformatics samtools/1.9-3fj3o6c
+        samtools index {input}
+        """

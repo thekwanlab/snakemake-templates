@@ -6,7 +6,7 @@ import os.path
 from snakemake.utils import min_version
 
 min_version("6.0")
-SNAKEMAKE_RULES_DIR = "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/rules"
+SNAKEMAKE_RULES_DIR = "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/rules"
 
 module mod_fastqc:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fastqc.snk")

@@ -3,7 +3,7 @@ Analyzing ERCC spike-in paired-end
 """
 import os
 
-configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/pathways/paired_ends_config.yaml"
+configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends_config.yaml"
 
 FASTQC_DIR = config['directories']['FASTQC_DIR']
 TRIM_FASTQC_DIR = config['directories']['TRIM_FASTQC_DIR']
@@ -20,7 +20,7 @@ rule all:
         out(COUNTS_GENOME_DIR, "{sample}.tsv")
 
 module mod_paired_ends:
-    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake/pathways/paired_ends.snk"
+    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends.snk"
     config: config
 
 # To overwrite existing rules, add an `exclude` clause,

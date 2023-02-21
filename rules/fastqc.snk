@@ -1,21 +1,13 @@
-FASTQ_DIR = config['directories']['FASTQ_DIR']
-FASTQC_DIR = config['directories']['FASTQC_DIR']
-TRIM_DIR = config['directories']['TRIM_DIR']
-TRIM_FASTQC_DIR = config['directories']['TRIM_FASTQC_DIR']
-READ_PATTERN_PROT = config['read_patterns']['READ_PATTERN_PROT']
-
-output_to_input_directory_linker = {
-    FASTQC_DIR: FASTQ_DIR,
-    TRIM_FASTQC_DIR: TRIM_DIR
-}
-
-def input_redirector(wildcards):
-    input_dir = output_to_input_directory_linker[wildcards.folder]
-    return expand(os.path.join(input_dir, READ_PATTERN_PROT), read=["1", "2"])
+# This rule requires in the config that the fastqc output will be inputfolder_fastqc
+import os.path
 
 rule fastqc:
-    input: input_redirector
-    output: expand(os.path.join("{{folder}}", "{{sample}}_R{read}_001_fastqc.html"), read=["1", "2"])
+    input: 
+        expand(os.path.join("{{folder}}", config['patterns']['READ_PATTERN_PROT']), 
+               read = ["1", "2"])
+    output: 
+        expand(os.path.join("{{folder}}_fastqc", "{{sample}}_R{read}_001_fastqc.html"), 
+               read = ["1", "2"])
     log: "logs/{sample}_{folder}.log"
     shell:
         """

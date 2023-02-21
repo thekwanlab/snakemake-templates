@@ -1,6 +1,4 @@
 # This rule requires in the config that the fastqc output will be inputfolder_fastqc
-import os.path
-
 rule fastqc:
     input: 
         expand(os.path.join("{{folder}}", config['patterns']['READ_PATTERN_PROT']), 

@@ -1,16 +1,14 @@
-TRIM_DIR = config['directories']['TRIM_DIR']
-UMI_EX_DIR = config['directories']['UMI_EX_DIR']
-READ_PATTERN_PROT = config['read_patterns']['READ_PATTERN_PROT']
-READ_1_PRIMER = config['sequence_params']['READ_1_PRIMER']
-READ_2_PRIMER = config['sequence_params']['READ_2_PRIMER']
-
 rule cutadapt:
-    input: expand(os.path.join(UMI_EX_DIR, READ_PATTERN_PROT), read=["1","2"])
-    output: expand(os.path.join(TRIM_DIR, READ_PATTERN_PROT), read=["1","2"])
+    input: 
+        expand(os.path.join(config['dir']['UMI_EX'], config['patterns']['READ_PATTERN_PROT']), 
+               read = ["1","2"])
+    output: 
+        expand(os.path.join(config['dir']['TRIM'], config['patterns']['READ_PATTERN_PROT']), 
+               read = ["1","2"])
     log: "logs/{sample}_cutadapt.log"
     params:
-        read_2_primer=READ_2_PRIMER,
-        read_1_primer=READ_1_PRIMER
+        read_2_primer = config['sequence_params']['READ_2_PRIMER'],
+        read_1_primer = config['sequence_params']['READ_1_PRIMER']
     shell:
         """
         ml python3.9-anaconda

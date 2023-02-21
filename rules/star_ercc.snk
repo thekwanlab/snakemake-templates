@@ -1,25 +1,24 @@
-TRIM_DIR = config['directories']['TRIM_DIR']
-ERCC_STAR_INDEX = config['reference']['ERCC_STAR_INDEX']
-ERCC_MAP_DIR = config['directories']['ERCC_MAP_DIR']
-NUM_THREADS = 8
-
 rule star_ercc:
-    input: reads = expand(os.path.join(TRIM_DIR, "{{sample}}_R{read}_001.fastq.gz"), read=["1", "2"])
+    input:
+        reads = expand(os.path.join(config['dir']['TRIM'], "{{sample}}_R{read}_001.fastq.gz"), 
+                       read = ["1", "2"]),
+        genome = config['reference']['ERCC_STAR_INDEX']
     output:
-        temp(os.path.join(ERCC_MAP_DIR, "{sample}Aligned.toTranscriptome.out.bam")),
-        temp(os.path.join(ERCC_MAP_DIR, "{sample}Aligned.sortedByCoord.out.bam"))
+        temp(os.path.join(config['dir']['ERCC_MAP'], 
+                          "{sample}Aligned.toTranscriptome.out.bam")),
+        temp(os.path.join(config['dir']['ERCC_MAP'], 
+                          "{sample}Aligned.sortedByCoord.out.bam"))
     log: "logs/star_ercc_{sample}"
     params: 
-        genome = ERCC_STAR_INDEX,
-        ercc_map_dir = ERCC_MAP_DIR
+        ercc_map_dir = config['dir']['ERCC_MAP']
     resources:
-        cpus_per_task = NUM_THREADS,
+        cpus_per_task = 8,
         mem_mb = '56GB',
         runtime = '80h'
     shell:
         """
         ml Bioinformatics star/2.7.6a-aekjdpr
-        STAR --genomeDir {params.genome} \
+        STAR --genomeDir {input.genome} \
              --readFilesIn {input.reads} \
              --readFilesCommand zcat \
              --outFileNamePrefix {params.ercc_map_dir}/{wildcards.sample} \

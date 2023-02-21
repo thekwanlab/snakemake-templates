@@ -1,13 +1,9 @@
 """
 Analyzing ERCC spike-in paired-end
 """
-import os
+import os.path
 
 configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends_config.yaml"
-
-FASTQC_DIR = config['directories']['FASTQC_DIR']
-TRIM_FASTQC_DIR = config['directories']['TRIM_FASTQC_DIR']
-COUNTS_GENOME_DIR = config['directories']['COUNTS_GENOME_DIR']
 SAMPLES, = glob_wildcards("raw_data/{sample}_R1_001.fastq.gz")
 
 def out(*dirs):
@@ -15,9 +11,9 @@ def out(*dirs):
 
 rule all:
     input:
-        out(FASTQC_DIR, "{sample}_R2_001_fastqc.html"),
-        out(TRIM_FASTQC_DIR, "{sample}_R2_001_fastqc.html"),
-        out(COUNTS_GENOME_DIR, "{sample}.tsv")
+        out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),
+        out(config['dir']['TRIM_FASTQC'], "{sample}_R2_001_fastqc.html"),
+        out(config['dir']['COUNTS_GENOME'], "{sample}.tsv")
 
 module mod_paired_ends:
     snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends.snk"

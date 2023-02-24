@@ -10,5 +10,5 @@ rule fastqc:
     shell:
         """
         ml Bioinformatics fastqc
-        fastqc --outdir {wildcards.folder} {input} &> {log}
+        fastqc --outdir {wildcards.folder}_fastqc {input} &> {log}
         """

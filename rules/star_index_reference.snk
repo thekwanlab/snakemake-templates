@@ -1,0 +1,17 @@
+rule star_index_reference:
+    output:
+        index = directory(config['reference']['ERCC_STAR_INDEX'])
+    log: "logs/star_index_reference.log"
+    params:
+        fasta = config['reference']['ERCC_STAR_FASTA'],
+        gtf = config['reference']['GTF']
+    shell:
+        """
+        mkdir -p {output.index}
+        STAR 
+            --runMode genomeGenerate
+            --runThreadN 8
+            --genomeDir {output.index}
+            --genomeFastaFiles {params.fasta}
+            --sjdbGTFfile {params.gtf}
+        """

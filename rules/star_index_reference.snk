@@ -7,6 +7,7 @@ rule star_index_reference:
     log: "logs/star_index_reference.log"
     shell:
         """
+        ml Bioinformatics star/2.7.6a-aekjdpr
         mkdir -p {output}
         STAR \
             --runMode genomeGenerate \

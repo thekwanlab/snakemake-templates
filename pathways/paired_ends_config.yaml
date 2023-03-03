@@ -11,6 +11,7 @@ dir:
   ERCC_DEDUP: dedup_ercc
 reference:
   ERCC_STAR_INDEX: "/nfs/turbo/umms-kykwan/projects/reference/dna/star_ercc_index/"
+  ERCC_STAR_FASTA: "/nfs/turbo/umms-kykwan/projects/reference/dna/GRCm38.primary_assembly.ERCC.genome.fa"
   GTF: "/nfs/turbo/umms-kykwan/projects/reference/gtf/gencode.vM14.primary_assembly.ERCC.annotation.gtf"
 patterns:
   READ_PATTERN_PROT: "{{sample}}_R{read}_001.fastq.gz"

@@ -8,6 +8,11 @@ from snakemake.utils import min_version
 min_version("6.0")
 SNAKEMAKE_RULES_DIR = "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/rules"
 
+module mod_star_index_reference:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "star_index_reference.snk")
+    config: config
+use rule star_index_reference from mod_star_index_reference
+
 module mod_fastqc:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fastqc.snk")
     config: config

@@ -1,0 +1,19 @@
+rule star_index_reference:
+    input:
+        fasta = config['reference']['ERCC_STAR_FASTA'],
+        gtf = config['reference']['GTF']
+    output:
+        directory(config['reference']['ERCC_STAR_INDEX'])
+    log: "logs/star_index_reference.log"
+    shell:
+        """
+        ml Bioinformatics star/2.7.6a-aekjdpr
+        mkdir -p {output}
+        STAR \
+            --runMode genomeGenerate \
+            --runThreadN 8 \
+            --genomeDir {output} \
+            --genomeFastaFiles {params.fasta} \
+            --sjdbGTFfile {params.gtf} \
+            &> {log}
+        """

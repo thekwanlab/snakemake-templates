@@ -10,6 +10,6 @@ rule fastqc:
     shell:
         """
         ml Bioinformatics fastqc
-		echo "fastqc version: $(fastqc --version)"
+        echo "fastqc version: $(fastqc --version)"
         fastqc --outdir {wildcards.folder}_fastqc {input} &> {log}
         """

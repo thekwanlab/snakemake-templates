@@ -6,7 +6,7 @@ rule htseq_count_ercc:
     shell:
         """
         ml python3.9-anaconda
-		echo "htseq-count version: $(htseq-count --version)"
+        echo "htseq-count version: $(htseq-count --version)"
         htseq-count \
             --format bam \
             --mode intersection-nonempty \

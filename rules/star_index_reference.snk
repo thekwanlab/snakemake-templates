@@ -4,16 +4,20 @@ rule star_index_reference:
         gtf = config['reference']['GTF']
     output:
         directory(config['reference']['ERCC_STAR_INDEX'])
-    log: "logs/star_index_reference.log"
+    log: "logs/star_index_reference"
+    resources:
+        cpus_per_task = 8,
+        mem_mb = '56GB'
     shell:
         """
         ml Bioinformatics star/2.7.6a-aekjdpr
+		echo "STAR version: $(STAR --version)"
         mkdir -p {output}
         STAR \
             --runMode genomeGenerate \
-            --runThreadN 8 \
+            --runThreadN {resources.cpus_per_task} \
             --genomeDir {output} \
-            --genomeFastaFiles {params.fasta} \
-            --sjdbGTFfile {params.gtf} \
-            &> {log}
+            --genomeFastaFiles {input.fasta} \
+            --sjdbGTFfile {input.gtf} \
+            --outFileNamePrefix {log}
         """

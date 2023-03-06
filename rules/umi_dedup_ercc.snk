@@ -10,7 +10,7 @@ rule umi_dedup_ercc:
     log: "logs/{sample}_genome_dedup.log"
     shell:
         """
-		umi_tools --version
+        umi_tools --version
         umi_tools dedup \
             -I {input.bam} \
             -S {output.dedup_bam} \

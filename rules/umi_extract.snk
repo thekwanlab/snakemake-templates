@@ -10,7 +10,7 @@ rule umi_extract:
     log: "logs/{sample}_umi_extract.log"
     shell:
         """
-		umi_tools --version
+        umi_tools --version
         umi_tools extract \
             --stdin {input[0]} --stdout {output[0]} \
             --read2-in {input[1]} --read2-out {output[1]} \

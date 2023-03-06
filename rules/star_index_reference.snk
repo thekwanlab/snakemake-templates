@@ -11,7 +11,7 @@ rule star_index_reference:
     shell:
         """
         ml Bioinformatics star/2.7.6a-aekjdpr
-		echo "STAR version: $(STAR --version)"
+        echo "STAR version: $(STAR --version)"
         mkdir -p {output}
         STAR \
             --runMode genomeGenerate \

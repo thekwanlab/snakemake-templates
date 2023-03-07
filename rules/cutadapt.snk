@@ -12,6 +12,7 @@ rule cutadapt:
     shell:
         """
         ml python3.9-anaconda
+        echo "cutadapt version: $(cutadapt --version)"
         cutadapt \
             -a {params.read_2_primer} -A {params.read_1_primer} \
             --output {output[0]} --paired-output {output[1]} \

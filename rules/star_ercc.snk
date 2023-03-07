@@ -18,6 +18,7 @@ rule star_ercc:
     shell:
         """
         ml Bioinformatics star/2.7.6a-aekjdpr
+        echo "STAR version: $(STAR --version)"
         STAR --genomeDir {input.genome} \
              --readFilesIn {input.reads} \
              --readFilesCommand zcat \

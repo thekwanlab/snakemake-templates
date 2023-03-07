@@ -8,5 +8,6 @@ rule index_bam_ercc:
     shell:
         """
         ml Bioinformatics samtools/1.9-3fj3o6c
+        samtools --version
         samtools index {input}
         """

@@ -6,7 +6,7 @@ rule fastqc:
     output: 
         expand(os.path.join("{{folder}}_fastqc", "{{sample}}_R{read}_001_fastqc.html"), 
                read = ["1", "2"])
-    log: "logs/{folder}_fastq_{sample}.log"
+    log: "logs/{folder}_fastqc_{sample}.log"
     shell:
         """
         ml Bioinformatics fastqc

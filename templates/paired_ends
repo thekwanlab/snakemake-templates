@@ -13,7 +13,7 @@ rule all:
     input:
         out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),
         out(config['dir']['TRIM_FASTQC'], "{sample}_R2_001_fastqc.html"),
-        out(config['dir']['COUNTS_GENOME'], "{sample}.tsv")
+        out(config['dir']['GENOME_COUNTS_OUT'], "{sample}.tsv")
 
 module mod_paired_ends:
     snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends.snk"

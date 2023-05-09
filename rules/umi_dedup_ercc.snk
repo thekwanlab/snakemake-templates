@@ -1,11 +1,11 @@
 rule umi_dedup_ercc:
     input:
-        bam = os.path.join(config['dir']['ERCC_MAP'], 
+        bam = os.path.join(config['dir']['UMI_DEDUP_IN'], 
                            "{sample}Aligned.sortedByCoord.out.bam"),
-        idx = os.path.join(config['dir']['ERCC_MAP'], 
+        idx = os.path.join(config['dir']['UMI_DEDUP_IN'], 
                            "{sample}Aligned.sortedByCoord.out.bam.bai")
     output:
-        dedup_bam = os.path.join(config['dir']['ERCC_DEDUP'], 
+        dedup_bam = os.path.join(config['dir']['UMI_DEDUP_OUT'], 
                                  "{sample}Genome.dedup.bam")
     log: "logs/{sample}_genome_dedup.log"
     shell:

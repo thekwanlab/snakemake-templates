@@ -1,0 +1,34 @@
+# Align reads
+rule bwa:
+    input:
+        index = config['reference']['BWA_INDEX_PREFIX'] + ".bwt",
+        reads = expand(
+            os.path.join(config['dir']['BWA_IN'], config['patterns']['READ_PATTERN_PROT']),
+            read=["1", "2"]
+        )
+    output: os.path.join(config['dir']['BWA_OUT'], "{sample}.bam")
+    params:
+        bwa_index_prefix = config['reference']['BWA_INDEX_PREFIX']
+    log: os.path.join("logs", "bwa_{sample}.log")
+    resources:
+        cpus_per_task = 8,
+        mem_mb = '56G',
+        runtime = '72h',
+    shell:
+        """
+        ml Bioinformatics bwa/0.7.17-mil4ns7 samtools/1.13-fwwss5n
+        set +e # Remove strict -e mode for version printing
+        bwa |& head -n 4
+        set -e
+        
+        bwa mem \
+            -M \
+            -t {resources.cpus_per_task} \
+            {params.bwa_index_prefix} \
+            {input.reads} \
+            2> {log} \
+        | samtools sort \
+            -@ {resources.cpus_per_task} \
+            -o {output} \
+            &>> {log}
+        """

@@ -1,0 +1,42 @@
+"""
+Paired Ends ATAC Seq peak track generation
+"""
+
+import os
+import sys
+from snakemake.utils import min_version
+
+min_version("6.0")
+configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atacseq_config.yaml"
+
+SAMPLES, = glob_wildcards(os.path.join("raw_data", config['patterns']['INPUT_PATTERN']))
+config['sequence_params']['SAMPLE_NAME_LIST'] = SAMPLES
+
+def out(*dirs, **kwargs):
+    kwargs['sample'] = SAMPLES
+    return expand(os.path.join(*dirs), **kwargs)
+
+rule all:
+    input:
+        out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),
+        out(config['dir']['TRIM_FASTQC'], "{sample}_R2_001_fastqc.html"),
+        out(config['dir']['BWA_OUT'], "{sample}_stats.out"),
+        out(
+            config['dir']['MACS2_OUT'], "{sample}_peaks.filtered.{peak}",
+            peak = config['patterns']['PEAKS']
+        ),
+        out(
+            config['dir']['BIGWIG'], "{sample}_{track}.bw",
+            track = config['patterns']['BIGWIG_TRACKS']
+        ),
+        out(config['dir']['SCALED_BIGWIG'], "{sample}.bw")
+
+
+module mod_atacseq:
+    snakefile: "/home/etofarre/snakemake-templates/pathways/atacseq.snk"
+    config: config
+
+# To overwrite existing rules, add an `exclude` clause,
+# then rewrite the new rule at the bottom of this file
+# ie. use rule * from mod_atacseq exclude cutadapt
+use rule * from mod_atacseq

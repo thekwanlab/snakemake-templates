@@ -1,16 +1,16 @@
 rule star_ercc:
     input:
-        reads = expand(os.path.join(config['dir']['TRIM'], "{{sample}}_R{read}_001.fastq.gz"), 
+        reads = expand(os.path.join(config['dir']['STAR_IN'], "{{sample}}_R{read}_001.fastq.gz"), 
                        read = ["1", "2"]),
         genome = config['reference']['ERCC_STAR_INDEX']
     output:
-        temp(os.path.join(config['dir']['ERCC_MAP'], 
+        temp(os.path.join(config['dir']['STAR_OUT'], 
                           "{sample}Aligned.toTranscriptome.out.bam")),
-        temp(os.path.join(config['dir']['ERCC_MAP'], 
+        temp(os.path.join(config['dir']['STAR_OUT'], 
                           "{sample}Aligned.sortedByCoord.out.bam"))
     log: "logs/star_ercc_{sample}"
     params: 
-        ercc_map_dir = config['dir']['ERCC_MAP']
+        ercc_map_dir = config['dir']['STAR_OUT']
     resources:
         cpus_per_task = 8,
         mem_mb = '56GB',

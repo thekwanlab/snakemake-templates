@@ -1,14 +1,19 @@
 ---
 dir:
-  FASTQ: raw_data
   FASTQC: raw_data_fastqc
-  TRIM: trim
   TRIM_FASTQC: trim_fastqc
-  UMI_EX: umi_names
-  MAP: star
-  COUNTS_GENOME: counts_ercc
-  ERCC_MAP: star_ercc
-  ERCC_DEDUP: dedup_ercc
+  UMI_EX_IN: raw_data
+  UMI_EX_OUT: umi_names
+  CUTADAPT_IN: umi_names
+  CUTADAPT_OUT: trim
+  STAR_IN: trim
+  STAR_OUT: star_ercc
+  INDEX_BAM_IN: star_ercc
+  INDEX_BAM_OUT: star_ercc
+  UMI_DEDUP_IN: star_ercc
+  UMI_DEDUP_OUT: dedup_ercc
+  GENOME_COUNTS_IN: dedup_ercc
+  GENOME_COUNTS_OUT: counts_ercc
 reference:
   ERCC_STAR_INDEX: "/nfs/turbo/umms-kykwan/projects/reference/dna/star_ercc_index/"
   ERCC_STAR_FASTA: "/nfs/turbo/umms-kykwan/projects/reference/dna/GRCm38.primary_assembly.ERCC.genome.fa"

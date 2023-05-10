@@ -1,9 +1,9 @@
 rule index_bam_ercc:
     input: 
-        os.path.join(config['dir']['ERCC_MAP'], 
+        os.path.join(config['dir']['INDEX_BAM_IN'], 
                      "{sample}Aligned.sortedByCoord.out.bam")
     output: 
-        temp(os.path.join(config['dir']['ERCC_MAP'], 
+        temp(os.path.join(config['dir']['INDEX_BAM_OUT'], 
                           "{sample}Aligned.sortedByCoord.out.bam.bai"))
     shell:
         """

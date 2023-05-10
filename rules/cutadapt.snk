@@ -1,9 +1,9 @@
 rule cutadapt:
     input: 
-        expand(os.path.join(config['dir']['UMI_EX'], config['patterns']['READ_PATTERN_PROT']), 
+        expand(os.path.join(config['dir']['CUTADAPT_IN'], config['patterns']['READ_PATTERN_PROT']), 
                read = ["1","2"])
     output: 
-        expand(os.path.join(config['dir']['TRIM'], config['patterns']['READ_PATTERN_PROT']), 
+        expand(os.path.join(config['dir']['CUTADAPT_OUT'], config['patterns']['READ_PATTERN_PROT']), 
                read = ["1","2"])
     log: "logs/{sample}_cutadapt.log"
     params:

@@ -1,9 +1,9 @@
 rule umi_extract:
     input: 
-        expand(os.path.join(config['dir']['FASTQ'], config['patterns']['READ_PATTERN_PROT']), 
+        expand(os.path.join(config['dir']['UMI_EX_IN'], config['patterns']['READ_PATTERN_PROT']), 
                read = ["1", "2"])
     output: 
-        temp(expand(os.path.join(config['dir']['UMI_EX'], config['patterns']['READ_PATTERN_PROT']), 
+        temp(expand(os.path.join(config['dir']['UMI_EX_OUT'], config['patterns']['READ_PATTERN_PROT']), 
                     read = ["1", "2"]))
     params: 
         pattern = "N" * config['sequence_params']['UMI_LEN']

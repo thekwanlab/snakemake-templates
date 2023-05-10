@@ -1,0 +1,20 @@
+# This rule requires in the config that the bedGraphToBigWig output will be inputfolder_bigwig
+rule bedgraphtobigwig:
+    input: 
+        bedgraph = os.path.join("{folder}", "{block}.filtered.bdg"),
+        chrom_sizes = config['reference']['CHROM_SIZES']
+    output: 
+        bdg_nohead = temp(os.path.join("{folder}", "{block}.nohead.bdg")),
+        bdg_sorted = temp(os.path.join("{folder}", "{block}.sorted.bdg")),
+        bigwig = os.path.join("{folder}_bigwig", "{block}.bw"),
+    log: os.path.join("logs", "{folder}_bedGraphToBigWig_{block}.log")
+    resources:
+        cpus_per_task = 4,
+        mem_mb = '28G'
+    shell:
+        """
+        ml Bioinformatics UCSC-utilities/4.0.0
+        tail -n +2 {input.bedgraph} > {output.bdg_nohead}
+        LC_COLLATE=C sort -k1,1 -k2,2n {output.bdg_nohead} > {output.bdg_sorted}
+        bedGraphToBigWig {output.bdg_sorted} {input.chrom_sizes} {output.bigwig}
+        """

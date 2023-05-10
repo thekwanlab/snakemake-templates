@@ -1,0 +1,13 @@
+# This rule uses wildcard contraints in the output
+rule blacklist:
+    input: 
+        peak = os.path.join("{folder}", "{file}.{extension}"),
+        blacklist = config['reference']['BLACKLIST']
+    output: os.path.join("{folder}", config['patterns']['FILTERED_BEDLIKE_PATTERN'])
+    log: os.path.join("logs", "blacklist_{folder}_{file}_{extension}.log")
+    shell: 
+        """
+        ml Bioinformatics bedtools2/2.30.0-svcfwbm
+        bedtools --version
+        bedtools intersect -v -a {input.peak} -b {input.blacklist} > {output} 2> {log}
+        """

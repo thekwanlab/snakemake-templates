@@ -1,0 +1,63 @@
+# we need access to the out() function defined in the template. This is 
+# inaccessible in modules. Alternatively we just need the list of sample names.
+# Maybe there's a way to add the SAMPLE_LIST as an entry to the config, then 
+# pass that updated config to the module. This should be possible according to
+# https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#standard-configuration
+
+# Normalized histograms in bedgraph form via bedtools genomecov
+# There is no reason yet for these rules to be split up
+# so in keeping with the modular paradigm, they are packaged together
+
+rule read_count:
+    input: os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_IN'], "{sample}.bam")
+    output: os.path.join("read_counts", "{sample}.count")
+    log: os.path.join("logs", "read_count_{sample}.log")
+    shell:
+        """
+        ml Bioinformatics samtools/1.13-fwwss5n
+        samtools --version | head -n 3
+        samtools view -c {input} > {output} 2>> {log}
+        """
+
+# the SAMPLE_NAME_LIST config entry is not in the configfile
+# instead it is added dynamically thru code in the top-level template
+rule median_read_count:
+    input: 
+        expand(
+            os.path.join("read_counts", "{sample}.count"), 
+            sample = config['sequence_params']['SAMPLE_NAME_LIST']
+        )
+    output: 
+        expand(
+            os.path.join("scaled_counts", "{sample}.count"),
+            sample = config['sequence_params']['SAMPLE_NAME_LIST']
+        )
+    run:
+        from statistics import median
+        # Read in all the counts
+        counts = []
+        for count in input:
+            with open(count, "r") as f:
+                counts.append(float(f.readline()))
+
+        median_samples = median(counts)
+
+        # Write out all the scaling factors
+        for i, count in enumerate(output):
+            with open(count, "w") as f:
+                f.write(str(median_samples / counts[i]))
+
+rule scaled_bdg:
+    input:
+        bam = os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_IN'], "{sample}.bam"),
+        scale = os.path.join("scaled_counts", "{sample}.count")
+    output: temp(os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_OUT'], "{sample}.bdg"))
+    log: os.path.join("logs", "scaled_bdg_{sample}.log")
+    shell:
+        """
+        ml Bioinformatics bedtools2/2.30.0-svcfwbm
+        bedtools --version
+        bedtools genomecov -bg -split -scale $(cat {input.scale}) \
+            -ibam {input.bam} \
+            > {output} 2> {log}
+        """

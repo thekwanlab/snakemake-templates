@@ -1,0 +1,32 @@
+rule macs2:
+    input: os.path.join(config['dir']['MACS2_IN'], "{sample}.bam")
+    output:
+        peaks = expand(
+            os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_peaks.{peak}"),
+            peak = config['patterns']['PEAKS']
+        ),
+        bdgs = expand(
+            os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_{track}.bdg"),
+            track = config['patterns']['BIGWIG_TRACKS']
+        )
+    log: os.path.join("logs", "macs2_{sample}.log")
+    params:
+        outdir = config['dir']['MACS2_OUT']
+    shell:
+        """
+        ml Bioinformatics py-macs2/2.2.4-4abp2hm
+        macs2 --version
+        macs2 callpeak \
+            -t {input} \
+            -f BAM \
+            -n {wildcards.sample} \
+            --outdir {params.outdir} \
+            --trackline \
+            -g mm \
+            -B  \
+            --broad \
+            --keep-dup all \
+            --seed 0 \
+            --nomodel --extsize 200 --shift -100 \
+            &>> {log}
+        """

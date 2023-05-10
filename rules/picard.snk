@@ -1,0 +1,30 @@
+# Mark Duplicate reads (artifacts)
+rule picard:
+    input: os.path.join(config['dir']['PICARD_IN'], "{sample}.bam")
+    output: os.path.join(config['dir']['PICARD_OUT'], "{sample}.bam")
+    log:
+        stats = os.path.join("logs", "picard_stats_{sample}.log"),
+        log = os.path.join("logs", "picard_{sample}.log")
+    resources:
+        cpus_per_task = 4,
+        mem_mb = '28G'
+    params:
+        java_max_mem = '24G'
+    shell:
+        """
+        ml Bioinformatics picard-tools/2.8.1
+        set +e
+        PicardCommandLine MarkDuplicates
+        set -e
+        export JAVA_TOOL_OPTIONS='-Xmx{params.java_max_mem}'
+
+        PicardCommandLine MarkDuplicates \
+            REMOVE_DUPLICATES=true \
+            INPUT={input} \
+            OUTPUT={output} \
+            METRICS_FILE={log.stats} \
+            ASSUME_SORTED=true \
+            VALIDATION_STRINGENCY=LENIENT \
+            TMP_DIR=$(mktemp -d) \
+            &> {log.log}
+        """

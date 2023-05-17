@@ -5,7 +5,7 @@ rule cutadapt:
     output: 
         expand(os.path.join(config['dir']['CUTADAPT_OUT'], config['patterns']['READ_PATTERN_PROT']), 
                read = ["1","2"])
-    log: "logs/{sample}_cutadapt.log"
+    log: "logs/cutadapt_{sample}.log"
     params:
         read_2_primer = config['sequence_params']['READ_2_PRIMER'],
         read_1_primer = config['sequence_params']['READ_1_PRIMER']

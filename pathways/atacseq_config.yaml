@@ -33,5 +33,5 @@ patterns:
     - treat_pileup
 sequence_params:
   # primers from paired_ends pipeline with UMI removed (see mksnake command)
-  READ_1_PRIMER: AGATCGGAAGAGC
-  READ_2_PRIMER: AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+  READ_1_PRIMER: CTGTCTCTTATA
+  READ_2_PRIMER: CTGTCTCTTATA

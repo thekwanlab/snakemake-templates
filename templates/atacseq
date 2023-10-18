@@ -33,7 +33,7 @@ rule all:
 
 
 module mod_atacseq:
-    snakefile: "/home/etofarre/snakemake-templates/pathways/atacseq.snk"
+    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atacseq.snk"
     config: config
 
 # To overwrite existing rules, add an `exclude` clause,

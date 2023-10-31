@@ -20,7 +20,7 @@ rule all:
     input:
         out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),
         out(config['dir']['TRIM_FASTQC'], "{sample}_R2_001_fastqc.html"),
-        out(config['dir']['BWA_OUT'], "{sample}_stats.out"),
+        out(config['dir']['BWA_OUT'], "{sample}.stats"),
         out(
             config['dir']['MACS2_OUT'], "{sample}_peaks.filtered.{peak}",
             peak = config['patterns']['PEAKS']

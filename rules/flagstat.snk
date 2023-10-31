@@ -1,6 +1,6 @@
 rule flagstat:
     input: os.path.join(config['dir']['FLAGSTAT_IN'], "{sample}.bam")
-    output: os.path.join(config['dir']['FLAGSTAT_OUT'], "{sample}_stats.out")
+    output: os.path.join(config['dir']['FLAGSTAT_OUT'], "{sample}.stats")
     shell: """
         ml Bioinformatics samtools/1.13-fwwss5n
         samtools --version | head -n 3

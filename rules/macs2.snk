@@ -18,15 +18,14 @@ rule macs2:
         macs2 --version
         macs2 callpeak \
             -t {input} \
-            -f BAM \
+            -f BAMPE \
             -n {wildcards.sample} \
             --outdir {params.outdir} \
-            --trackline \
             -g mm \
             -B  \
             --broad \
             --keep-dup all \
             --seed 0 \
-            --nomodel --extsize 200 --shift -100 \
+            --nomodel \
             &>> {log}
         """

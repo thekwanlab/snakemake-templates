@@ -1,0 +1,8 @@
+rule fragment_length:
+    input: os.path.join("{folder}", "{sample}.bam")
+    output: temp(os.path.join("{folder}", "{sample}_fragment_lengths.txt"))
+    shell: """
+        ml Bioinformatics samtools/1.13-fwwss5n
+        samtools --version | head -n 3
+        samtools view {input} | awk '$9 > 0 {{ print $9 }}' &> {output}
+        """

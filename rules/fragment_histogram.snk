@@ -1,0 +1,13 @@
+rule fragment_histograms:
+    input: out("{{folder}}", "{sample}_fragment_lengths.txt")
+    output: os.path.join("{folder}", "fragment_lengths.png")
+    params:
+        length_cutoff = config['sequence_params']['SHORT_FRAGMENT_CUTOFF']
+    shell: """
+        ml purge
+        ml python3.10-anaconda
+        python scripts/histogram_fragments.py \
+            --length-cutoff {params.length_cutoff} \
+            --output-file {output} \
+            {input}
+        """

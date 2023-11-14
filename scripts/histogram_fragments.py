@@ -23,7 +23,7 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
     fig.suptitle('Fragment Length Distribution')
 
     for idx, open_file in enumerate(input_files):
-        sample_name = re.search('^.*_S\d+', open_file.name).group()
+        sample_name = re.search('^.*S\d+', open_file.name).group()
         frag_lengths = np.loadtxt(open_file).astype('int')
 
         reasonable_fragment_length_cutoff = length_cutoff

@@ -53,12 +53,12 @@ module mod_bamtoscaledbedgraph:
     config: config
 use rule * from mod_bamtoscaledbedgraph
 
-module mod_fragmenthistogram:
-    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fragment_histogram.snk")
+module mod_fragmenthistograms:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fragment_histograms.snk")
     config: config
-use rule fragmenthistogram from mod_fragmenthistogram
+use rule fragment_histograms from mod_fragmenthistograms
 
 module mod_fragmentlength:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "fragment_length.snk")
     config: config
-use rule fragmentlength from mod_fragmentlength
+use rule fragment_length from mod_fragmentlength

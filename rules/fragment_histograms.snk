@@ -1,0 +1,18 @@
+rule fragment_histograms:
+    input: 
+        expand(
+            os.path.join("{{folder}}", "{sample}_fragment_lengths.txt"),
+            sample = config['sequence_params']['SAMPLE_NAME_LIST']
+        )
+    output: 
+        os.path.join("{folder}", "fragment_lengths.png")
+    params:
+        length_cutoff = config['sequence_params']['SHORT_FRAGMENT_CUTOFF']
+    shell: """
+        ml purge
+        ml python3.10-anaconda
+        python /nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/scripts/histogram_fragments.py \
+            --length-cutoff {params.length_cutoff} \
+            --output-file {output} \
+            {input}
+        """

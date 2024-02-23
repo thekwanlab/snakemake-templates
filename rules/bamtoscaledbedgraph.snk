@@ -51,7 +51,7 @@ rule scaled_bdg:
     input:
         bam = os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_IN'], "{sample}.bam"),
         scale = os.path.join("scaled_counts", "{sample}.count")
-    output: temp(os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_OUT'], "{sample}.bdg"))
+    output: os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_OUT'], "{sample}.bdg")
     log: os.path.join("logs", "scaled_bdg_{sample}.log")
     shell:
         """

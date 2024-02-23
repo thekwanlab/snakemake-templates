@@ -57,7 +57,7 @@ rule scaled_bdg:
         """
         ml Bioinformatics bedtools2/2.30.0-svcfwbm
         bedtools --version
-        bedtools genomecov -bg -split -fs -pc \
+        bedtools genomecov -bg -split \
 			-scale $(cat {input.scale}) \
             -ibam {input.bam} \
             > {output} 2> {log}

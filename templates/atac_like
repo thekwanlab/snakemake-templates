@@ -1,5 +1,5 @@
 """
-Paired Ends ATAC Seq peak track generation
+Paired Ends ATACseq, Cut&Run, Cut&Tag peak track generation
 """
 
 import os
@@ -7,7 +7,7 @@ import sys
 from snakemake.utils import min_version
 
 min_version("6.0")
-configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atacseq_config.yaml"
+configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atac_like_config.yaml"
 
 SAMPLES, = glob_wildcards(os.path.join("raw_data", config['patterns']['INPUT_PATTERN']))
 config['sequence_params']['SAMPLE_NAME_LIST'] = SAMPLES
@@ -33,7 +33,7 @@ rule all:
 
 
 module mod_atacseq:
-    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atacseq.snk"
+    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atac_like.snk"
     config: config
 
 # To overwrite existing rules, add an `exclude` clause,

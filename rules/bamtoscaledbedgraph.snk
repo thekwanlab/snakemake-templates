@@ -51,13 +51,13 @@ rule scaled_bdg:
     input:
         bam = os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_IN'], "{sample}.bam"),
         scale = os.path.join("scaled_counts", "{sample}.count")
-    output: temp(os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_OUT'], "{sample}.bdg"))
+    output: os.path.join(config['dir']['BAMTOSCALEDBEDGRAPH_OUT'], "{sample}.bdg")
     log: os.path.join("logs", "scaled_bdg_{sample}.log")
     shell:
         """
         ml Bioinformatics bedtools2/2.30.0-svcfwbm
         bedtools --version
-        bedtools genomecov -bg -split -fs -pc \
+        bedtools genomecov -bg -split \
 			-scale $(cat {input.scale}) \
             -ibam {input.bam} \
             > {output} 2> {log}

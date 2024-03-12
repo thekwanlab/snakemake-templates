@@ -32,11 +32,11 @@ rule all:
         out(config['dir']['SCALED_BIGWIG'], "{sample}.bw")
 
 
-module mod_atacseq:
+module mod_atac_like:
     snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atac_like.snk"
     config: config
 
 # To overwrite existing rules, add an `exclude` clause,
 # then rewrite the new rule at the bottom of this file
 # ie. use rule * from mod_atacseq exclude cutadapt
-use rule * from mod_atacseq
+use rule * from mod_atac_like

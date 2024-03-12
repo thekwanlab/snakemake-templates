@@ -32,7 +32,10 @@ patterns:
     - control_lambda
     - treat_pileup
 sequence_params:
-  # primers from paired_ends pipeline with UMI removed (see mksnake command)
-  READ_1_PRIMER: CTGTCTCTTATA
-  READ_2_PRIMER: CTGTCTCTTATA
+  READ_1_PRIMER: 
+    TRUSEQ: AGATCGGAAGAGC
+    NEXTERA: CTGTCTCTTATA
+  READ_2_PRIMER: 
+    TRUSEQ: AGATCGGAAGAGC
+    NEXTERA: CTGTCTCTTATA
   SHORT_FRAGMENT_CUTOFF: 600

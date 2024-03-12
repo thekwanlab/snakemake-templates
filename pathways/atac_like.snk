@@ -13,10 +13,10 @@ module mod_fastqc:
     config: config
 use rule fastqc from mod_fastqc
 
-module mod_cutadapt:
-    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "cutadapt.snk")
+module mod_cutadapt_multiple:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "cutadapt_multiple.snk")
     config: config
-use rule cutadapt from mod_cutadapt
+use rule cutadapt_multiple from mod_cutadapt_multiple
 
 module mod_bwa:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "bwa.snk")

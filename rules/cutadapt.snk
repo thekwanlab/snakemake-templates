@@ -7,14 +7,14 @@ rule cutadapt:
                read = ["1","2"])
     log: "logs/cutadapt_{sample}.log"
     params:
-        read_2_primer = config['sequence_params']['READ_2_PRIMER'],
-        read_1_primer = config['sequence_params']['READ_1_PRIMER']
+        read_1_overrun_primer = config['sequence_params']['READ_1_OVERRUN_PRIMER'],
+        read_2_overrun_primer = config['sequence_params']['READ_2_OVERRUN_PRIMER'],
     shell:
         """
         ml python3.9-anaconda
         echo "cutadapt version: $(cutadapt --version)"
         cutadapt \
-            -a {params.read_2_primer} -A {params.read_1_primer} \
+            -a {params.read_1_overrun_primer} -A {params.read_2_overrun_primer} \
             --output {output[0]} --paired-output {output[1]} \
             -m 20 {input} \
             --nextseq-trim 20 \

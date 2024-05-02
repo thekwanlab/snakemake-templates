@@ -7,20 +7,20 @@ rule cutadapt_multiple:
                read = ["1","2"])
     log: "logs/cutadapt_{sample}.log"
     params:
-        read_2_primers = [
+        read_1_overrun_primers = [
             f'-a {name}={adapter}' 
-            for name,adapter in config['sequence_params']['READ_2_PRIMER'].items()
+            for name,adapter in config['sequence_params']['READ_1_OVERRUN_PRIMER'].items()
         ],
-        read_1_primers = [
+        read_2_overrun_primers = [
             f'-A {name}={adapter}' 
-            for name,adapter in config['sequence_params']['READ_1_PRIMER'].items()
+            for name,adapter in config['sequence_params']['READ_2_OVERRUN_PRIMER'].items()
         ],
     shell:
         """
         ml python3.9-anaconda
         echo "cutadapt version: $(cutadapt --version)"
         cutadapt \
-            {params.read_2_primers} {params.read_1_primers} \
+            {params.read_1_overrun_primers} {params.read_2_overrun_primers} \
             --output {output[0]} --paired-output {output[1]} \
             -m 20 {input} \
             --nextseq-trim 20 \

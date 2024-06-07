@@ -3,7 +3,7 @@ Analyzing ERCC spike-in paired-end
 """
 import os.path
 
-configfile: "config.yaml"
+configfile: "paired_ends_config.yaml"
 SAMPLES, = glob_wildcards("raw_data/{sample}_R1_001.fastq.gz")
 
 def out(*dirs):
@@ -16,7 +16,7 @@ rule all:
         out(config['dir']['GENOME_COUNTS_OUT'], "{sample}.tsv")
 
 module mod_paired_ends:
-    snakefile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends.snk"
+    snakefile: "paired_ends_pathway.snk"
     config: config
 
 # To overwrite existing rules, add an `exclude` clause,

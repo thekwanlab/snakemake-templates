@@ -7,7 +7,7 @@ import sys
 from snakemake.utils import min_version
 
 min_version("6.0")
-configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/atac_like_config.yaml"
+configfile: "config.yaml"
 
 SAMPLES, = glob_wildcards(os.path.join("raw_data", config['patterns']['INPUT_PATTERN']))
 config['sequence_params']['SAMPLE_NAME_LIST'] = SAMPLES

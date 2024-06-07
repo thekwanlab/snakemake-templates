@@ -3,7 +3,7 @@ Analyzing ERCC spike-in paired-end
 """
 import os.path
 
-configfile: "/nfs/turbo/umms-kykwan/projects/libraries/snakemake-templates/pathways/paired_ends_config.yaml"
+configfile: "config.yaml"
 SAMPLES, = glob_wildcards("raw_data/{sample}_R1_001.fastq.gz")
 
 def out(*dirs):

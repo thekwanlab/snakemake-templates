@@ -19,7 +19,7 @@ dir:
 reference:
   PRIMARY_ASSEMBLY: "/nfs/turbo/umms-kykwan/projects/reference/dna/GRCm38.primary_assembly.ERCC.genome.fa"
   BWA_INDEX_PREFIX: "/nfs/turbo/umms-kykwan/projects/reference/dna/GRCm38.primary_assembly.genome.bwa"
-  BLACKLIST: "/nfs/turbo/umms-kykwan/projects/h3/atacseq/reference/mm10.blacklist.bed"
+  BLACKLIST: "/nfs/turbo/umms-kykwan/projects/reference/gtf/mm10.blacklist.ENCFF547MET.bed"
   CHROM_SIZES: "/nfs/turbo/umms-kykwan/projects/reference/gtf/GRCm38.ERCC.chrom.sizes"
 patterns:
   INPUT_PATTERN: "{sample}_R1_001.fastq.gz"

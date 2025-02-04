@@ -1,5 +1,6 @@
 # snakemake-templates
 
+
 This repository contains modular rules and pathways for our Snakemake pipelines.
 
 ## Usage

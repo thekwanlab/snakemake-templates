@@ -47,3 +47,18 @@ module mod_htseq_count_ercc:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "htseq_count_ercc.snk")
     config: config
 use rule htseq_count_ercc from mod_htseq_count_ercc
+
+module mod_bamtoscaledbedgraph:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "bamtoscaledbedgraph.snk")
+    config: config
+use rule * from mod_bamtoscaledbedgraph
+
+module mod_blacklist:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "blacklist.snk")
+    config: config
+use rule blacklist from mod_blacklist
+
+module mod_bedgraphtobigwig:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "bedgraphtobigwig.snk")
+    config: config
+use rule bedgraphtobigwig from mod_bedgraphtobigwig

@@ -1,5 +1,5 @@
 rule htseq_count_ercc:
-    input: os.path.join(config['dir']['GENOME_COUNTS_IN'], "{sample}Genome.dedup.bam")
+    input: os.path.join(config['dir']['GENOME_COUNTS_IN'], "{sample}.bam")
     output: os.path.join(config['dir']['GENOME_COUNTS_OUT'], "{sample}.tsv")
     params:
         gtf = config['reference']['GTF']

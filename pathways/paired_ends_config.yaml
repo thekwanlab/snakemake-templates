@@ -14,12 +14,18 @@ dir:
   UMI_DEDUP_OUT: dedup_ercc
   GENOME_COUNTS_IN: dedup_ercc
   GENOME_COUNTS_OUT: counts_ercc
+  BAMTOSCALEDBEDGRAPH_IN: dedup_ercc
+  BAMTOSCALEDBEDGRAPH_OUT: scaled_bdg
+  BIGWIG_OUT: scaled_bdg_bigwig
 reference:
   ERCC_STAR_INDEX: "/nfs/turbo/umms-kykwan/projects/reference/dna/star_ercc_index/"
   ERCC_STAR_FASTA: "/nfs/turbo/umms-kykwan/projects/reference/dna/GRCm38.primary_assembly.ERCC.genome.fa"
   GTF: "/nfs/turbo/umms-kykwan/projects/reference/gtf/gencode.vM14.primary_assembly.ERCC.annotation.gtf"
+  BLACKLIST: "/nfs/turbo/umms-kykwan/projects/reference/gtf/mm10.blacklist.ENCFF547MET.bed"
+  CHROM_SIZES: "/nfs/turbo/umms-kykwan/projects/reference/gtf/GRCm38.ERCC.chrom.sizes"
 patterns:
   READ_PATTERN_PROT: "{{sample}}_R{read}_001.fastq.gz"
+  FILTERED_BEDLIKE_PATTERN: "{file}.filtered.{extension,bdg}"
 sequence_params:
   UMI_LEN: 8
   READ_1_OVERRUN_PRIMER: AGATCGGAAGAGCACACGTCTGAACTCCAGTCA

@@ -5,6 +5,7 @@ import os.path
 
 configfile: "paired_ends_config.yaml"
 SAMPLES, = glob_wildcards("raw_data/{sample}_R1_001.fastq.gz")
+config['sequence_params']['SAMPLE_NAME_LIST'] = SAMPLES
 
 def out(*dirs):
     return expand(os.path.join(*dirs), sample=SAMPLES)
@@ -13,7 +14,8 @@ rule all:
     input:
         out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),
         out(config['dir']['TRIM_FASTQC'], "{sample}_R2_001_fastqc.html"),
-        out(config['dir']['GENOME_COUNTS_OUT'], "{sample}.tsv")
+        out(config['dir']['GENOME_COUNTS_OUT'], "{sample}.tsv"),
+        out(config['dir']['BIGWIG_OUT'], "{sample}.bw")
 
 module mod_paired_ends:
     snakefile: "paired_ends_pathway.snk"

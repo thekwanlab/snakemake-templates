@@ -6,7 +6,7 @@ rule umi_dedup_ercc:
                            "{sample}Aligned.sortedByCoord.out.bam.bai")
     output:
         dedup_bam = os.path.join(config['dir']['UMI_DEDUP_OUT'], 
-                                 "{sample}Genome.dedup.bam")
+                                 "{sample}.bam")
     log: "logs/{sample}_genome_dedup.log"
     shell:
         """

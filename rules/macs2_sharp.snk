@@ -5,7 +5,7 @@ rule macs2_sharp:
     output:
         peaks = expand(
             os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_peaks.{peak}"),
-            peak = config['patterns']['PEAKS']
+            peak = config['patterns']['PEAKS']['SHARP_MODE']
         ),
         bdgs = expand(
             os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_{track}.bdg"),

@@ -5,7 +5,7 @@ rule macs2_broad:
     output:
         peaks = expand(
             os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_peaks.{peak}"),
-            peak = config['patterns']['PEAKS']
+            peak = config['patterns']['PEAKS']['BROAD_MODE']
         ),
         bdgs = expand(
             os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_{track}.bdg"),

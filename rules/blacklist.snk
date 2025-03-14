@@ -3,7 +3,7 @@ rule blacklist:
     input: 
         peak = os.path.join("{folder}", "{file}.{extension}"),
         blacklist = config['reference']['BLACKLIST']
-    output: os.path.join("{folder}", config['patterns']['FILTERED_BEDLIKE_PATTERN'])
+    output: os.path.join("{folder}", "{file}.filtered.{extension,(bdg)|(.*Peak)}")
     log: os.path.join("logs", "blacklist_{folder}_{file}_{extension}.log")
     shell: 
         """

@@ -24,10 +24,12 @@ reference:
 patterns:
   INPUT_PATTERN: "{sample}_R1_001.fastq.gz"
   READ_PATTERN_PROT: "{{sample}}_R{read}_001.fastq.gz"
-  FILTERED_BEDLIKE_PATTERN: "{file}.filtered.{extension,(bdg)|(.*Peak)}"
   PEAKS:
-    - broadPeak
-    - gappedPeak
+    BROAD_MODE:
+      - broadPeak
+      - gappedPeak
+    SHARP_MODE:
+      - narrowPeak
   BIGWIG_TRACKS:
     - control_lambda
     - treat_pileup

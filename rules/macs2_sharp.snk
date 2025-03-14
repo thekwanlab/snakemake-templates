@@ -1,0 +1,32 @@
+# Use this rule when peak calling for open chromatin (ATAC seq) or transcription factor binding
+# See https://docs.google.com/document/d/1ndC8C5aKevELD4vM4sm1quG-O9GhTWT5HMLu80Jiexw/edit?tab=t.0
+rule macs2_sharp:
+    input: os.path.join(config['dir']['MACS2_IN'], "{sample}.bam")
+    output:
+        peaks = expand(
+            os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_peaks.{peak}"),
+            peak = config['patterns']['PEAKS']
+        ),
+        bdgs = expand(
+            os.path.join(config['dir']['MACS2_OUT'], "{{sample}}_{track}.bdg"),
+            track = config['patterns']['BIGWIG_TRACKS']
+        )
+    log: os.path.join("logs", "macs2_{sample}.log")
+    params:
+        outdir = config['dir']['MACS2_OUT']
+    shell:
+        """
+        ml Bioinformatics py-macs2/2.2.4-4abp2hm
+        macs2 --version
+        macs2 callpeak \
+            -t {input} \
+            -f BAMPE \
+            -n {wildcards.sample} \
+            --outdir {params.outdir} \
+            -g mm \
+            -B  \
+            --keep-dup all \
+            --seed 0 \
+            --nomodel \
+            &>> {log}
+        """

@@ -1,4 +1,6 @@
-rule macs2:
+# Use this rule when peak calling for histone components (H3F3a) or histone modifications (H3K4me3)
+# See https://docs.google.com/document/d/1ndC8C5aKevELD4vM4sm1quG-O9GhTWT5HMLu80Jiexw/edit?tab=t.0
+rule macs2_broad:
     input: os.path.join(config['dir']['MACS2_IN'], "{sample}.bam")
     output:
         peaks = expand(

@@ -33,10 +33,15 @@ module mod_picard:
     config: config
 use rule picard from mod_picard
 
-module mod_macs2:
+module mod_macs2_broad:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "macs2.snk")
     config: config
-use rule macs2 from mod_macs2
+use rule macs2_broad from mod_macs2_broad
+
+module mod_macs2_sharp:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "macs2_sharp.snk")
+    config: config
+use rule macs2_sharp from mod_macs2_sharp
 
 module mod_blacklist:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "blacklist.snk")

@@ -16,6 +16,11 @@ def out(*dirs, **kwargs):
     kwargs['sample'] = SAMPLES
     return expand(os.path.join(*dirs), **kwargs)
 
+# IMPORTANT: uncomment the line relevant to your analysis
+# See our google doc on MACS2 https://docs.google.com/document/d/1ndC8C5aKevELD4vM4sm1quG-O9GhTWT5HMLu80Jiexw/edit?tab=t.0
+# ruleorder: macs2_broad > macs2_sharp # Use Broad mode
+# ruleorder: macs2_sharp > macs2_broad # Use Sharp mode
+
 rule all:
     input:
         out(config['dir']['FASTQC'], "{sample}_R2_001_fastqc.html"),

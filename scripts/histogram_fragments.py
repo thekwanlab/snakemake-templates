@@ -15,6 +15,13 @@ def main():
     make_histograms(args.output_file, args.filenames, args.length_cutoff)
 
 def make_histograms(output_figure_file, input_files, length_cutoff):
+    """Plot histograms of the fragments lengths
+
+    Args:
+        output_figure_file (str): path to desired output image file. Should contain a valid image extension ie. `fragment_histograms.png`
+        input_files (list[str]): path to files containing list of fragments lengths, one file per sample
+        length_cutoff (int): fragments longer than this will not be plotted
+    """    
     num_files = len(input_files)
     num_rows, num_cols = get_grid_size(num_files)
     fig_width, fig_height = get_fig_size(num_rows, num_cols)
@@ -23,14 +30,17 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
     fig.suptitle('Fragment Length Distribution')
 
     for idx, open_file in enumerate(input_files):
+        # read list of fragment lengths
         sample_name = re.search('^.*S\d+', open_file.name).group()
         frag_lengths = np.loadtxt(open_file).astype('int')
 
+        # filter out and count abnormally long fragments
         reasonable_fragment_length_cutoff = length_cutoff
         reasonable_frag_lengths = frag_lengths[frag_lengths < reasonable_fragment_length_cutoff]
         num_unreasonable = frag_lengths.shape[0] - reasonable_frag_lengths.shape[0]
         percent_unreasonable = 1 - reasonable_frag_lengths.shape[0] / frag_lengths.shape[0]
 
+        # what subplot are we plotting on
         if num_files == 1:
             ax = axes
         elif num_cols == 1:
@@ -63,12 +73,29 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
     fig.savefig(output_figure_file.name, bbox_inches='tight')
 
 def get_grid_size(num_files):
+    """How many rows and columns should the grid of histograms have
+
+    Args:
+        num_files (int): number of samples
+
+    Returns:
+        tuple[int, int]: num rows, num columns
+    """    
     if num_files == 1:
         return num_files, 1
     else:
         return (num_files + 1) // 2, 2
 
 def get_fig_size(num_rows, num_cols):
+    """Define figure size in inches
+
+    Args:
+        num_rows (int): 
+        num_cols (int): 
+
+    Returns:
+        tupe[int, int]: 
+    """    
     return 8*num_cols, 5*num_rows
 
 if __name__ == '__main__':

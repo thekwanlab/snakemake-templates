@@ -8,6 +8,9 @@ rule fragment_histograms:
         os.path.join("{folder}", "fragment_lengths.png")
     params:
         length_cutoff = config['sequence_params']['SHORT_FRAGMENT_CUTOFF']
+    resources:
+        cpus_per_task = 8,
+        mem_mb = '28G'
     shell: """
         ml purge
         ml python3.10-anaconda

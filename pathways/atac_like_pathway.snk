@@ -23,6 +23,11 @@ module mod_bwa:
     config: config
 use rule bwa from mod_bwa
 
+module mod_bwa_filtered:
+    snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "bwa_filtered.snk")
+    config: config
+use rule bwa_filtered from mod_bwa_filtered
+
 module mod_flagstat:
     snakefile: os.path.join(SNAKEMAKE_RULES_DIR, "flagstat.snk")
     config: config

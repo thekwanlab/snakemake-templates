@@ -36,7 +36,8 @@ rule all:
             config['dir']['BIGWIG'], "{sample}_{track}.bw",
             track = config['patterns']['BIGWIG_TRACKS']
         ),
-        out(config['dir']['SCALED_BIGWIG'], "{sample}.bw")
+        out(config['dir']['SCALED_BIGWIG'], "{sample}.bw"),
+        out(config['dir']['BWA_FILTERED_OUT'], "fragment_lengths.png")
 
 
 module mod_atac_like:

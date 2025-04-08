@@ -8,9 +8,10 @@ dir:
   CUTADAPT_OUT: trim
   BWA_IN: trim
   BWA_OUT: bwa
-  FLAGSTAT_IN: bwa
-  FLAGSTAT_OUT: bwa
-  PICARD_IN: bwa
+  BWA_FILTERED_OUT: bwa_filtered
+  FLAGSTAT_IN: bwa_filtered
+  FLAGSTAT_OUT: bwa_filtered
+  PICARD_IN: bwa_filtered
   PICARD_OUT: picard_dedup
   MACS2_IN: picard_dedup
   MACS2_OUT: macs2

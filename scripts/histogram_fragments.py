@@ -46,7 +46,7 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
         elif num_cols == 1:
             ax = axes[idx]
         else:
-            ax = axes[idx // num_rows][idx % num_rows]
+            ax = axes[idx // num_cols][idx % num_cols]
 
         ax.hist(
             reasonable_frag_lengths, 

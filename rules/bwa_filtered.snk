@@ -7,14 +7,14 @@ rule bwa_filtered:
     log:
         os.path.join("logs", "bwa_filtered_{sample}.log")
     params:
-        filtered_bar=25
+        fragment_length_threshold=config['constant_params']['FRAGMENT_LENGTH_THRESHOLD']
     shell:
         """
         ml Bioinformatics samtools/1.13-fwwss5n
 
         bam={input.bwa}
         out_bam={output}
-        filtered_bar={params.filtered_bar}
+        filtered_bar={params.fragment_length_threshold}
         
         echo "Processing file: $bam" > {log}
         

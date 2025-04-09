@@ -69,7 +69,6 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
         ax.add_artist(at)
     
     sns.despine(fig, left=True, bottom=True)
-    plt.xticks(rotation = 30)
     fig.savefig(output_figure_file.name, bbox_inches='tight')
 
 def get_grid_size(num_files):

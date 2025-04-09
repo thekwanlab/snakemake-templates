@@ -1,0 +1,39 @@
+# Filter short fragments less than 25bp
+rule bwa_filtered:
+    input:
+        bwa=os.path.join(config['dir']['BWA_FILTERED_IN'], "{sample}.bam")
+    output:
+        os.path.join(config['dir']['BWA_FILTERED_OUT'], "{sample}.bam")
+    log:
+        os.path.join("logs", "bwa_filtered_{sample}.log")
+    params:
+        fragment_length_threshold=config['constant_params']['FRAGMENT_LENGTH_THRESHOLD']
+    shell:
+        """
+        ml Bioinformatics samtools/1.13-fwwss5n
+
+        bam={input.bwa}
+        out_bam={output}
+        filtered_bar={params.fragment_length_threshold}
+        
+        echo "Processing file: $bam" > {log}
+        
+        total_reads=$(samtools view -c "$bam")
+        short_bp_reads=$(samtools view "$bam" | awk -v bar="$filtered_bar" '{{ if (( $9 >= 0 && $9 <= bar ) || ( $9 <= 0 && $9 >= -bar )) {{print}} }}' | wc -l)
+
+        echo "Total reads: $total_reads" >> {log}
+        echo "Reads to be filtered (<$filtered_bar bp): $short_bp_reads" >> {log}
+
+        samtools view -h "$bam" | \
+        awk -v bar="$filtered_bar" 'BEGIN {{ OFS="\t" }} {{
+            if ($1 ~ /^@/) {{print $0}}
+            else if (( $9 >= 0 && $9 <= bar ) || ( $9 <= 0 && $9 >= -bar )) {{next}}
+            else {{print $0}}
+        }}' | samtools view -bS - > "$out_bam"
+
+        filtered_reads=$(samtools view -c "$out_bam")
+        echo "Filtered BAM file saved to: $out_bam" >> {log}
+        echo "Reads in filtered file: $filtered_reads" >> {log}
+        echo "Reads removed: $((total_reads - filtered_reads))" >> {log}
+        echo "-----------------------------------------------"
+        """

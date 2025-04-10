@@ -43,7 +43,7 @@ def make_histograms(output_figure_file, input_files, length_cutoff):
         # what subplot are we plotting on
         if num_files == 1:
             ax = axes
-        elif num_cols == 1:
+        elif num_cols == 1 or num_rows == 1:
             ax = axes[idx]
         else:
             ax = axes[idx // num_cols][idx % num_cols]

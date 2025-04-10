@@ -9,7 +9,7 @@ rule fragment_histograms:
     params:
         length_cutoff = config['sequence_params']['SHORT_FRAGMENT_CUTOFF']
     resources:
-        cpus_per_task = 8,
+        cpus_per_task = 4,
         mem_mb = '28G'
     shell: """
         ml purge
